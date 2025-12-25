@@ -14,3 +14,70 @@ Compilation and launch using GCC (for best performance use `-O3` flag):
 g++ -O3 modbus_rtu_crc.cpp -o modbus_rtu_crc
 .\modbus_rtu_crc
 ```
+
+---
+
+## 2. Modbus RTU Master-Slave communication
+
+Applications for bidirectional communication with LED-3B seven-segment displays using Modbus RTU over RS-485. Includes a counter app and a Modbus network scanner (sniffer).
+
+### Features
+
+### Counter application
+- Up/down counting with configurable range
+- Static display of a specific number (-999 to 999)
+- 0.5s update rate (500 ms)
+- Graceful shutdown with Ctrl+C
+
+### Network scanner (sniffer)
+- Scans Modbus addresses (default 1–247)
+- Tests baud rates: 4800, 9600, 19200, 38400, 57600, 115200
+- Tests parity: None, Even, Odd
+- Detects supported function codes: 0x03, 0x04, 0x06, 0x10
+- Quick scan mode for common settings
+
+| File | Description |
+|------|-------------|
+| `header/modbus_common.h` | SerialPort, ModbusRTU, LEDDisplay classes + CRC16 |
+| `counter.cpp` | Counter app (up/down/static) |
+| `sniffer.cpp` | Network scanner for device detection |
+
+## Requirements
+
+Hardware:
+- LED-3B (3-digit) display
+- USB–RS-485 converter
+- 24V DC power supply (0.5A)
+- RS-485 A/B wiring
+
+
+```
+Compilation (windows):
+```bash
+g++ -o counter.exe counter.cpp -Iheader -std=c++11
+g++ -o sniffer.exe sniffer.cpp -Iheader -std=c++11
+```
+Usage (windows):
+```bash
+counter.exe <port> [mode] [start] [end]
+sniffer.exe <port> [options]
+```
+
+Sniffer options:
+-q quick scan (9600 baud, stop at first device)
+-s <start> start address (default 1)
+-e <end> end address (default 247)
+-v verbose output (default on)
+
+Examples (windows):
+```bash
+counter.exe COM3
+counter.exe COM3 down
+counter.exe COM3 up 0 100
+counter.exe COM3 static 123
+sniffer.exe COM3
+sniffer.exe COM3 -q
+sniffer.exe COM3 -s 1 -e 10
+```
+
+
