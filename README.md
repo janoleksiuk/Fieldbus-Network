@@ -21,7 +21,7 @@ g++ -O3 modbus_rtu_crc.cpp -o modbus_rtu_crc
 
 Applications for bidirectional communication with LED-3B seven-segment displays using Modbus RTU over RS-485. Includes a counter app and a Modbus network scanner (sniffer).
 
-### Features
+### Features:
 
 ### Counter application
 - Up/down counting with configurable range
@@ -42,7 +42,7 @@ Applications for bidirectional communication with LED-3B seven-segment displays 
 | `counter.cpp` | Counter app (up/down/static) |
 | `sniffer.cpp` | Network scanner for device detection |
 
-## Requirements
+### Requirements
 
 Hardware:
 - LED-3B (3-digit) display
@@ -50,8 +50,8 @@ Hardware:
 - 24V DC power supply (0.5A)
 - RS-485 A/B wiring
 
+### Launching
 
-```
 Compilation (windows):
 ```bash
 g++ -o counter.exe counter.cpp -Iheader -std=c++11
@@ -64,10 +64,10 @@ sniffer.exe <port> [options]
 ```
 
 Sniffer options:
--q quick scan (9600 baud, stop at first device)
--s <start> start address (default 1)
--e <end> end address (default 247)
--v verbose output (default on)
+- -q quick scan (9600 baud, stop at first device)
+- -s <start> start address (default 1)
+- -e <end> end address (default 247)
+- -v verbose output (default on)
 
 Examples (windows):
 ```bash
