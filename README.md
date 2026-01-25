@@ -80,4 +80,27 @@ sniffer.exe COM3 -q
 sniffer.exe COM3 -s 1 -e 10
 ```
 
+---
+
+## 3. IEEE-754 conversion (converter.cpp)
+
+Windows GUI utility that converts between a custom 32-bit internal format and IEEE 754 float32.
+Input is a binary string (max 32 bits) and the output shows BIN/HEX and, for IEEE, the float value.
+
+Internal format layout:
+- [31..24] = E' (biased exponent)
+- [23] = S (sign)
+- [22..0] = F (fraction)
+IEEE mapping uses E = E' - 1. Zero maps to 0x00000000. Inf/NaN is rejected.
+
+Compilation (Windows, MSVC):
+```bash
+cl /EHsc /DUNICODE /D_UNICODE converter.cpp user32.lib gdi32.lib
+```
+
+Compilation (MinGW):
+```bash
+g++ -municode converter.cpp -o converter.exe
+```
+
 
